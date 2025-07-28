@@ -116,8 +116,6 @@ public class HomeScreenActivity extends AppCompatActivity {
         int id = view.getId();
         if (id == R.id.get_started_button) {
             websiteURL = "https://www.ronovitt.com/get-started/";
-        } else if (id == R.id.app_handbook_button) {
-            websiteURL = "https://www.ronovitt.com/copy-of-workshops";
         } else if (id == R.id.craving_meter_button) {
             websiteURL = "https://www.ronovitt.com/";
         } else if (id == R.id.warning_signs_checklist_button) {
