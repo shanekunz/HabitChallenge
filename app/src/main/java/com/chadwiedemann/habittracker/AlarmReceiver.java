@@ -67,7 +67,7 @@ public class AlarmReceiver extends WakefulBroadcastReceiver {
        myIntent.putExtra("hour", habit.alarmHour);
        myIntent.putExtra("minute", habit.alarmMinute);
        myIntent.putExtra("habitID", habit.id);
-       PendingIntent pendingIntent = PendingIntent.getBroadcast(context, habit.id, myIntent, 0);
+       PendingIntent pendingIntent = PendingIntent.getBroadcast(context, habit.id, myIntent, PendingIntent.FLAG_IMMUTABLE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 //            alarmManager.setRepeating(AlarmManager.RTC_WAKEUP,calendar.getTimeInMillis(), 24*60*60*1000, pendingIntent);
 //            alarmManager.setExact(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
@@ -82,7 +82,7 @@ public class AlarmReceiver extends WakefulBroadcastReceiver {
     static public void cancelAlarm(Context context, Habit habit) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
         Intent myIntent = new Intent(context, AlarmReceiver.class);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, habit.id, myIntent, 0);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, habit.id, myIntent, PendingIntent.FLAG_IMMUTABLE);
         if (alarmManager != null) {
             alarmManager.cancel(pendingIntent);
             Log.d("chadTag", "Alarm canceled");

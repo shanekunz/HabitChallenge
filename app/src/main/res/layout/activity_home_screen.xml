@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     tools:context="com.chadwiedemann.habittracker.HomeScreenActivity"
     android:orientation="vertical"
-    android:weightSum="1">
+    android:weightSum="1"
+    android:background="#ffffff">
 
 
     <ImageView
@@ -16,6 +17,16 @@
         android:layout_weight=".25"
         android:paddingTop="20dp"
         app:srcCompat="@drawable/habit_app_logo" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txt_habitchallenge"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:paddingBottom="10dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -53,7 +64,7 @@
             android:background="#00000000"
             android:onClick="gotoRecordProgressActivity"
             android:scaleType="fitCenter"
-            android:src="@drawable/record_todays_progress" />
+            android:src="@drawable/recordtodaysprogress" />
 
 
         <Space
@@ -93,7 +104,7 @@
             android:background="#00000000"
             android:onClick="goToCravingMeterActivity"
             android:scaleType="fitCenter"
-            android:src="@drawable/craving_intensity_meter" />
+            android:src="@drawable/cravingintensitymeter" />
 
 
 
@@ -111,7 +122,7 @@
             android:background="#00000000"
             android:onClick="goToWebView"
             android:scaleType="fitCenter"
-            android:src="@drawable/relapse_warning_signs" />
+            android:src="@drawable/relapsewarningsigns" />
 
 
 
@@ -151,7 +162,7 @@
             android:background="#00000000"
             android:onClick="goToWebView"
             android:scaleType="fitCenter"
-            android:src="@drawable/spiritual_help_toolbox" />
+            android:src="@drawable/buttonspiritualhelptoolbox" />
 
 
 
@@ -191,5 +202,16 @@
 
 
     </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txt_Support"
+        android:textAlignment="center"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#666666"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp" />
 
 </android.widget.LinearLayout>

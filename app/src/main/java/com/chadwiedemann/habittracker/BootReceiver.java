@@ -39,7 +39,7 @@ public class BootReceiver extends BroadcastReceiver {
                 timeMinute = preferences.getIntData("minuteTime");
                 alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
                 Intent myIntent = new Intent(context, AlarmReceiver.class);
-                pendingIntent = PendingIntent.getBroadcast(context, 0, myIntent, 0);
+                pendingIntent = PendingIntent.getBroadcast(context, 0, myIntent, PendingIntent.FLAG_IMMUTABLE);
                 setAlarm();
             }else{
 

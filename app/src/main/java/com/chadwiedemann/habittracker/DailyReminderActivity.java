@@ -44,7 +44,7 @@ public class DailyReminderActivity extends AppCompatActivity implements TimePick
         timePicker.setCurrentMinute(preferences.getIntData("minuteTime"));
         alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent myIntent = new Intent(DailyReminderActivity.this, AlarmReceiver.class);
-        pendingIntent = PendingIntent.getBroadcast(DailyReminderActivity.this, 0, myIntent, 0);
+        pendingIntent = PendingIntent.getBroadcast(DailyReminderActivity.this, 0, myIntent, PendingIntent.FLAG_IMMUTABLE);
 
         timePicker.setOnTimeChangedListener(this);
     }
