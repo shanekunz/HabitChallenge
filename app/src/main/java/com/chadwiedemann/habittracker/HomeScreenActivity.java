@@ -68,29 +68,29 @@ public class HomeScreenActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.daily_reminder_item:
-                Intent myIntent = new Intent(this, DailyReminderActivity.class);
-                startActivity(myIntent);
-                return true;
-            case R.id.about_the_app_item:
-                Intent myIntent1 = new Intent(this, AboutUsActivity.class);
-                startActivity(myIntent1);
-                return true;
-            case R.id.products_item:
-                Intent myIntent2 = new Intent(this, ProductsActivity.class);
-                startActivity(myIntent2);
-                return true;
-            case R.id.support_mission_item:
-                Intent myIntent3 = new Intent(this, SupportOurMissionActivity.class);
-                startActivity(myIntent3);
-                return true;
-            case R.id.contact_us_item:
-                Intent myIntent4 = new Intent(this, ContactUsActivity.class);
-                startActivity(myIntent4);
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+        int id = item.getItemId();
+        if (id == R.id.daily_reminder_item) {
+            Intent myIntent = new Intent(this, DailyReminderActivity.class);
+            startActivity(myIntent);
+            return true;
+        } else if (id == R.id.about_the_app_item) {
+            Intent myIntent1 = new Intent(this, AboutUsActivity.class);
+            startActivity(myIntent1);
+            return true;
+        } else if (id == R.id.products_item) {
+            Intent myIntent2 = new Intent(this, ProductsActivity.class);
+            startActivity(myIntent2);
+            return true;
+        } else if (id == R.id.support_mission_item) {
+            Intent myIntent3 = new Intent(this, SupportOurMissionActivity.class);
+            startActivity(myIntent3);
+            return true;
+        } else if (id == R.id.contact_us_item) {
+            Intent myIntent4 = new Intent(this, ContactUsActivity.class);
+            startActivity(myIntent4);
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
     }
 
@@ -113,31 +113,23 @@ public class HomeScreenActivity extends AppCompatActivity {
 
     public void goToWebView(View view) {
         String websiteURL = "";
-        switch(view.getId()) {
-            case R.id.get_started_button:
-                websiteURL = "http://www.empowerministry.org/app/get-started-now/";
-                break;
-            case R.id.app_handbook_button:
-                websiteURL = "http://www.empowerministry.org/app/handbook/";
-                break;
-            case R.id.craving_meter_button:
-                websiteURL = "https://www.empowerministry.org/";
-                break;
-            case R.id.warning_signs_checklist_button:
-                websiteURL = "https://www.empowerministry.org/app/craving-toolbox/craving-warning-signs/";
-                break;
-            case R.id.craving_toolbox_button:
-                websiteURL = "https://www.empowerministry.org/app/craving-toolbox/";
-                break;
-            case R.id.spiritual_toolbox_button:
-                websiteURL = "https://www.empowerministry.org/app/spiritual-help-tool-box/";
-                break;
-            case R.id.five_steps_to_overcoming_craving_button:
-                websiteURL = "https://www.empowerministry.org/app/craving-toolbox/5-steps-to-stop-a-craving/";
-                break;
-            case R.id.triggers_checklist_button:
-                websiteURL = "https://www.empowerministry.org/app/craving-toolbox/managing-triggers-checklist/";
-                break;
+        int id = view.getId();
+        if (id == R.id.get_started_button) {
+            websiteURL = "https://www.ronovitt.com/get-started/";
+        } else if (id == R.id.app_handbook_button) {
+            websiteURL = "https://www.ronovitt.com/copy-of-workshops";
+        } else if (id == R.id.craving_meter_button) {
+            websiteURL = "https://www.ronovitt.com/";
+        } else if (id == R.id.warning_signs_checklist_button) {
+            websiteURL = "https://www.ronovitt.com/relapsewarningsigns";
+        } else if (id == R.id.craving_toolbox_button) {
+            websiteURL = "https://www.ronovitt.com/craving-tool-box";
+        } else if (id == R.id.spiritual_toolbox_button) {
+            websiteURL = "https://www.ronovitt.com/spiritual";
+        } else if (id == R.id.five_steps_to_overcoming_craving_button) {
+            websiteURL = "https://www.ronovitt.com/5-steps-stop-craving/";
+        } else if (id == R.id.triggers_checklist_button) {
+            websiteURL = "https://www.linkedin.com/pulse/six-steps-changing-habit-step-6-managing-your-triggers-ronald-ovitt";
         }
         Intent webViewIntent = new Intent(this, WebViewActivity.class);
         webViewIntent.putExtra("linkURL", websiteURL);
